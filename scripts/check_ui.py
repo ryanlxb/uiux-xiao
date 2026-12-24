@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""墨青 UI 机械守卫 v1.3：逐文件检查可自动验的门槛，输出 文件:行号。
+"""墨青 UI 机械守卫 v1.6：逐文件检查可自动验的门槛，输出 文件:行号。
 
 用法: python3 check_ui.py <文件或目录> [...] [--strict]
 退出码: 0=无 FAIL（WARN 不拦截，--strict 时 WARN 也拦截）, 1=有 FAIL, 2=用法错误。
@@ -33,6 +33,16 @@ def fail(path, line, rule, msg):
 
 def warn(path, line, rule, msg):
     warns.append(f"WARN {path}:{line} [{rule}] {msg}")
+
+
+def strip_comments(text):
+    """剥 CSS /* */ 与 HTML <!-- --> 注释，保留换行以维持行号。
+    试用实测事故：列宽规则前的注释被拼进选择器分组导致误报 FAIL。"""
+    def blank(m):
+        return "".join("\n" if c == "\n" else " " for c in m.group(0))
+    text = re.sub(r"/\*.*?\*/", blank, text, flags=re.S)
+    text = re.sub(r"<!--.*?-->", blank, text, flags=re.S)
+    return text
 
 
 def line_of(text, pos):
@@ -145,7 +155,9 @@ def check_layout(path, text, ctx=None):
     groups = defaultdict(float)
     group_line = {}
     for m in re.finditer(r"([^{}]+?)th:nth-child\(\d+\)\s*\{[^}]*?width\s*:\s*([\d.]+)%", text):
-        key = m.group(1).strip().split(",")[-1].strip()
+        # 分组键只取选择器本身：去掉 <style> 标签与前置空白/注释残留
+        key = re.sub(r"<[^>]+>", " ", m.group(1)).strip().split(",")[-1].strip()
+        key = " ".join(key.split())
         groups[key] += float(m.group(2))
         group_line[key] = line_of(text, m.start())
     for key, total in groups.items():
@@ -171,10 +183,13 @@ def check_a11y_motion(path, text):
                  "焦点环偏离写死规格 outline:2px + outline-offset:2px")
     for m in re.finditer(r"<button[^>]*>\s*([\U0001F300-\U0001FAFF☀-➿])", text):
         fail(path, line_of(text, m.start()), "MQ-TABOO-2", "emoji 当功能图标，改线性 SVG")
-    primaries = re.findall(r'class(?:Name)?=["\'][^"\']*\bprimary\b', text)
+    # 主按钮计数：抽屉/弹窗是独立层，其内主按钮不计入一屏（试用实测误报）
+    layered = re.sub(r"<aside\b[^>]*\bdrawer\b.*?</aside>", "", text, flags=re.S | re.I)
+    layered = re.sub(r"<div\b[^>]*\bmodal\b[^>]*>(?:[^<]|<(?!/div>))*?</div>", "", layered, flags=re.S | re.I)
+    primaries = re.findall(r'class(?:Name)?=["\'][^"\']*\bprimary\b', layered)
     if len(primaries) > 1:
         warn(path, 1, "MQ-BTN-1",
-             f"同文件 {len(primaries)} 个 primary 主按钮，一屏只许一个（长页按区块人工判断）")
+             f"同文件 {len(primaries)} 个 primary 主按钮（浮层内不计），一屏只许一个（长页按区块人工判断）")
     for m in re.finditer(r"<img\b(?![^>]*\b(?:width|height)\s*=)[^>]*>", text):
         warn(path, line_of(text, m.start()), "MQ-LAY-4", "img 无 width/height，布局偏移风险")
     for m in re.finditer(r"<input\b[^>]*placeholder\s*=[^>]*>", text):
@@ -248,7 +263,7 @@ def main(argv):
     for path in files:
         try:
             with open(path, encoding="utf-8", errors="ignore") as f:
-                contents[path] = f.read()
+                contents[path] = strip_comments(f.read())
         except OSError as e:
             fail(path, 1, "IO", f"读取失败: {e}")
     css_ctx = "\n".join(t for pth, t in contents.items()

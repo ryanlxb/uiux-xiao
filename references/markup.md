@@ -295,3 +295,93 @@ tooltip 悬停与键盘聚焦都出现；popover 点击开关、Esc 关闭、焦
 ```
 
 失焦校验单字段、提交校验全部并聚焦汇总框；修正后即时清错误；提交中按钮 loading + disabled 防重复。
+
+## 图表（MQ-CHART-1）
+
+```html
+<section class="card">
+  <div class="card-head"><div><h2>按部门支出</h2>
+    <p class="card-sub">单位：万元 · 2026 年 11 月</p></div></div>
+  <div class="bar-row"><span class="bar-label">研发部</span>
+    <span class="bar-track"><span class="bar-fill" style="width:82%"></span></span>
+    <span class="bar-value">1,284</span></div>
+  <div class="legend"><span class="legend-item">支出</span></div>
+</section>
+```
+
+单系列全用 series-1；金额单位写副题、值列只放数字；负值条向左+红字；bar-row 无下钻动作时去掉 pointer（页面样式覆盖 cursor:default）。
+
+## 详情页双栏与评论/附件（MQ-DETAIL-1）
+
+```html
+<div class="grid-12">
+  <section class="card col-8"><!-- kv / 正文 / 评论 -->
+    <div class="comment"><span class="avatar">明</span>
+      <div class="comment-main">
+        <div class="comment-head"><span class="comment-name">小明</span>
+          <time class="comment-time" datetime="2026-12-24T12:04">12:04</time></div>
+        <p class="comment-body">已定位到回调重试逻辑。</p>
+      </div></div>
+  </section>
+  <aside class="card col-4"><!-- 附件 / 时间线 -->
+    <div class="attachment"><div class="attachment-main">
+      <div class="attachment-name">callback-log.txt</div>
+      <div class="attachment-meta">128 KB · 小明上传</div></div>
+      <button class="btn small">下载</button></div>
+  </aside>
+</div>
+```
+
+## 行为参照实现（菜单 / 抽屉 / combo，照抄改名）
+
+契约不许只写要求不给实现——以下最小 JS 直接抄进页面，类名按项目适配：
+
+```html
+<script>
+// 菜单：切换/Esc/方向键/焦点归还/点外部关闭
+document.querySelectorAll(".menu-wrap").forEach(function(wrap){
+  var btn=wrap.querySelector("[aria-haspopup='menu']"),menu=wrap.querySelector(".menu");
+  if(!btn||!menu)return;
+  function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");}
+  btn.addEventListener("click",function(){var o=menu.hidden;menu.hidden=!o;
+    btn.setAttribute("aria-expanded",String(o));
+    if(o){var f=menu.querySelector(".menu-item");if(f)f.focus();}});
+  document.addEventListener("click",function(e){if(!wrap.contains(e.target))close();});
+  wrap.addEventListener("keydown",function(e){if(menu.hidden)return;
+    if(e.key==="Escape"){close();btn.focus();}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();
+      var items=[].slice.call(menu.querySelectorAll(".menu-item:not(:disabled)")),
+          i=items.indexOf(document.activeElement),
+          n=e.key==="ArrowDown"?(i+1)%items.length:(i-1+items.length)%items.length;
+      items[n].focus();}});
+});
+// 抽屉：hidden 与 transform 过渡配合（打开先去 hidden 再加 .open，关闭等过渡完再 hidden）
+function openDrawer(d){d.hidden=false;requestAnimationFrame(function(){d.classList.add("open");});}
+function closeDrawer(d,trigger){d.classList.remove("open");
+  setTimeout(function(){d.hidden=true;if(trigger)trigger.focus();},260);}
+// combo：输入过滤+高亮+↑↓Enter+Esc（选项数据按项目替换）
+document.querySelectorAll(".combo").forEach(function(combo){
+  var input=combo.querySelector("input"),list=combo.querySelector(".combo-list");
+  if(!input||!list)return;
+  var options=[].slice.call(list.querySelectorAll(".combo-option")),active=-1;
+  function show(){list.hidden=false;input.setAttribute("aria-expanded","true");}
+  function hide(){list.hidden=true;input.setAttribute("aria-expanded","false");active=-1;}
+  input.addEventListener("input",function(){var q=input.value.trim();var any=false;
+    options.forEach(function(o){var hit=o.textContent.indexOf(q)>-1;
+      o.hidden=!hit;if(hit)any=true;});
+    var empty=list.querySelector(".combo-empty");if(empty)empty.hidden=any;
+    show();});
+  input.addEventListener("keydown",function(e){
+    var vis=options.filter(function(o){return !o.hidden;});
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();show();
+      active=e.key==="ArrowDown"?Math.min(active+1,vis.length-1):Math.max(active-1,0);
+      vis.forEach(function(o,i){o.classList.toggle("active",i===active);});}
+    if(e.key==="Enter"&&active>-1&&vis[active]){e.preventDefault();
+      input.value=vis[active].textContent.trim();hide();}
+    if(e.key==="Escape")hide();});
+  options.forEach(function(o){o.addEventListener("click",function(){
+    input.value=o.textContent.trim();hide();});});
+  document.addEventListener("click",function(e){if(!combo.contains(e.target))hide();});
+});
+</script>
+```

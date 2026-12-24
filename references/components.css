@@ -1,4 +1,4 @@
-/* 墨青通用组件层 v1.5。变量只来自 tokens.css；本文件不含任何样本页专属类，
+/* 墨青通用组件层 v1.6。变量只来自 tokens.css；本文件不含任何样本页专属类，
    每个选择器只定义一次（媒体查询内除外）。标记结构见 references/markup.md。
    按项目类名适配时改名不改数值；数值改动先改 tokens 或 rules。 */
 
@@ -225,7 +225,7 @@ body.density-compact .card{padding:var(--sp-4)}
 /* ---------- 图表辅助 ---------- */
 .legend{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);font-size:var(--fs-12);color:var(--text-2)}
 .legend-item{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
-.bar-row{display:grid;grid-template-columns:minmax(128px,200px) minmax(0,1fr) 48px;gap:var(--sp-3);
+.bar-row{display:grid;grid-template-columns:minmax(128px,200px) minmax(0,1fr) minmax(48px,auto);gap:var(--sp-3);
   align-items:center;padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-sm);
   min-height:var(--touch-min);cursor:pointer;transition:background-color .15s ease-out}
 .bar-row:hover{background:var(--surface-2)}
@@ -458,6 +458,30 @@ th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{col
 .form-summary strong{color:var(--critical-text)}
 .form-summary ul{margin:var(--sp-2) 0 0;padding-left:var(--sp-4)}
 .form-summary a{color:var(--critical-text)}
+
+/* ---------- 表单宽度 / 评论 / 附件 / 涨跌（MQ-FORM-1 / MQ-DETAIL-1 / MQ-NUM-1） ---------- */
+.form-card{max-width:720px}
+.form-card .field .input,.form-card .field .select,.form-card .field .combo{max-width:480px}
+.field-narrow .input,.field-narrow .select{max-width:224px}
+.comment{display:flex;gap:var(--sp-3);padding:var(--sp-4) 0;border-bottom:1px solid var(--border)}
+.comment:last-child{border-bottom:0;padding-bottom:0}
+.comment-main{flex:1;min-width:0}
+.comment-head{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap}
+.comment-name{font-size:var(--fs-13);font-weight:600}
+.comment-time{font-size:var(--fs-12);color:var(--text-3);font-variant-numeric:tabular-nums}
+.comment-body{font-size:var(--fs-14);line-height:1.65;color:var(--text-1);
+  margin-top:var(--sp-1);overflow-wrap:anywhere}
+.attachment{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);
+  border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.attachment-main{flex:1;min-width:0}
+.attachment-name{font-size:var(--fs-13);font-weight:500;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.attachment-meta{font-size:var(--fs-12);color:var(--text-3);font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-12);
+  font-weight:600;font-variant-numeric:tabular-nums}
+.delta.good{color:var(--good-text)}
+.delta.bad{color:var(--critical-text)}
+.delta.flat{color:var(--text-3)}
 
 /* ---------- 响应式（断点数值见 rules.md，布局真变化不缩放） ---------- */
 @media (max-width:1180px){
