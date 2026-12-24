@@ -45,7 +45,13 @@ def main():
     low=blob.lower()
     gate("无紫蓝渐变/酸性绿", "#7c3aed" not in low and "#00ff00" not in low and "#39ff14" not in low)
     # 事故A模式：auto 1fr auto 承接长文本的高危 grid
-    gate("无 auto/1fr/auto 高危列", not re.search(r'grid-template-columns\s*:\s*auto\s+1fr\s+auto',blob))
+    gate("无 auto/1fr/auto 高危列", not re.search(r'grid-template-columns\s*:\s*auto\s+(1fr|minmax\(0,1fr\))\s+auto',blob))
+    # 布局静态检查：固定宽度溢出 / 表格无地板 / chips 竖堆风险
+    wide=[int(x) for x in re.findall(r'(?<!max-)(?<!min-)width\s*:\s*(\d{4,})px',blob)]
+    gate("无>1600px写死宽度", not [w for w in wide if w>1600], f"widths={wide[:5]}")
+    if re.search(r'<table|\.table-wrap',blob):
+        gate("表格有 min-width 地板", "min-width" in blob)
+    gate("无 body overflow-x 掩盖溢出", not re.search(r'body\s*\{[^}]*overflow-x\s*:\s*hidden',blob))
     # 响应式断点至少两档
     bps=set(re.findall(r'@media[^{]*max-width\s*:\s*(\d+)px',blob))
     gate("响应式断点≥2档", len(bps)>=2, f"断点: {sorted(bps)}")
