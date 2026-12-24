@@ -142,3 +142,80 @@
 <div class="skeleton" style="height:120px" aria-hidden="true"></div><!-- 与真实布局同尺寸 -->
 <div class="toast" role="status">已保存</div><!-- .show 显示，操作后就地更新优先于 Toast -->
 ```
+
+## 菜单（MQ-MENU-1）
+
+```html
+<div class="menu-wrap">
+  <button class="btn" aria-haspopup="menu" aria-expanded="false" id="menuBtn">更多 ▾</button>
+  <div class="menu" role="menu" hidden>
+    <div class="menu-label">操作</div>
+    <button class="menu-item" role="menuitem">编辑<span class="menu-key">E</span></button>
+    <button class="menu-item" role="menuitem">复制</button>
+    <hr class="menu-sep">
+    <button class="menu-item danger" role="menuitem">删除</button>
+  </div>
+</div>
+```
+
+行为约定：点击切换 `hidden` 并同步 `aria-expanded`；打开后焦点进第一项，↑↓ 移动、Esc 关闭、点外部关闭，关闭后焦点还给触发按钮。靠右边缘时默认右对齐，靠左加 `.align-left`。表格行内操作菜单同规格，不许另 invent 尺寸。
+
+## Tabs（MQ-TAB-1）
+
+```html
+<div class="tabs" role="tablist" aria-label="视图">
+  <button class="tab" role="tab" aria-selected="true">全部<span class="nav-count">128</span></button>
+  <button class="tab" role="tab" aria-selected="false" tabindex="-1">我负责的</button>
+</div>
+```
+
+←→ 切换并移动焦点；Tabs 切视图，筛选仍用 chips/下拉，不许混用选中态。
+
+## 表单控件族（MQ-FORM-1）
+
+```html
+<fieldset class="check-group"><legend>可见范围</legend>
+  <label class="check-row"><input type="radio" name="vis" checked>全员可见</label>
+  <label class="check-row"><input type="radio" name="vis">仅成员</label>
+</fieldset>
+<label class="check-row"><input type="checkbox" checked>允许邀请外部协作者</label>
+<div class="switch-row"><span>异常时自动通知</span>
+  <button class="switch" role="switch" aria-checked="true" aria-label="异常通知"></button></div>
+<div class="field"><label class="field-label" for="warn">预警阈值 <span class="num">80%</span></label>
+  <input class="slider" id="warn" type="range" min="0" max="100" value="80"></div>
+<div class="field"><label class="field-label" for="due">截止日期</label>
+  <input class="input" id="due" type="date"></div>
+<label class="upload">拖拽文件到这里，或点击上传
+  <input type="file"><span class="field-hint">单个文件 ≤ 20MB</span></label>
+```
+
+开关只用于即时生效；需保存的设置用 checkbox。滑杆数值随拖动实时更新。上传区拖拽悬停加 `.dragover`。
+
+## 表格选择 / 排序 / 批量（MQ-SEL-1）
+
+```html
+<div class="batch-bar" hidden><span>已选 2 项</span>
+  <button class="btn small">批量导出</button>
+  <button class="btn small batch-clear">清除选择</button></div>
+<table class="data"><thead><tr>
+  <th class="col-select"><input type="checkbox" aria-label="全选"></th>
+  <th aria-sort="ascending"><button class="sort-btn">名称<span class="sort-arrow">↑</span></button></th>
+</tr></thead><tbody>
+  <tr aria-selected="true"><td class="col-select">
+    <input type="checkbox" checked aria-label="选择该行"></td><td>…</td></tr>
+</tbody></table>
+```
+
+批量条出现时隐藏计数条（二选一不叠放）；全选半选态设 `indeterminate`；排序切换同步 `aria-sort` 与箭头方向，未排序列不显示箭头或显示中性 ↕ 且不高亮。
+
+## 头像与进度条（MQ-AVA-1）
+
+```html
+<div class="avatar-stack" aria-label="在线成员：小明、小红等 12 人">
+  <span class="avatar" title="小明">明</span><span class="avatar" title="小红">红</span>
+  <span class="avatar more">+10</span>
+</div>
+<div class="progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+  <span class="progress-fill" style="width:72%"></span></div>
+<span class="cell-sub">72%</span>
+```

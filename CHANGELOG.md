@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4 (2026-12-24)
+覆盖审计 + 全要素压力测试后补 P0 五项（此前菜单/Tabs/表单控件族全文零覆盖，生成必现编）：
+- 菜单 menu（MQ-MENU-1）：宽 192–280/项高 32/危险项分隔 + Esc/方向键/焦点归还契约
+- Tabs（MQ-TAB-1）：下划线+主色定死，与 chips 墨色选中分工写明
+- 表单控件族（MQ-FORM-1）：checkbox/radio/开关（移动旋钮同步放大）/滑杆/日期/上传（键盘可达）
+- 表格选择列 48px 例外、排序 aria-sort、批量条（MQ-SEL-1）
+- 头像三档/叠放、进度条高 8+语义色（MQ-AVA-1）；MQ 条款 23 → 28 条
+- 守卫：同文件 primary 主按钮 >1 警告；修 :focus-visible 只改背景时的焦点环误报
+- demo.html 增加 Tabs/用户菜单/头像组/进度条参照
+
 ## v1.3 (2026-12-24)
 按 v1.2 重新审查的 17 项问题完整升级：
 - P0 修 tokens.css 深色块缺 `@media (prefers-color-scheme:dark)` 包裹（复制即默认深色）

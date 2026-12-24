@@ -165,11 +165,16 @@ def check_a11y_motion(path, text):
              "有过渡/动画但本文件无 prefers-reduced-motion（若全局样式已覆盖可忽略）")
     for m in re.finditer(r":focus-visible\s*\{([^}]*)\}", text):
         body = m.group(1).replace(" ", "")
-        if "outline:2px" not in body or "outline-offset:2px" not in body:
+        # 只查改了 outline 的规则；只改背景的 :focus-visible 不覆盖全局焦点环，不误报
+        if "outline" in body and ("outline:2px" not in body or "outline-offset:2px" not in body):
             warn(path, line_of(text, m.start()), "MQ-A11Y-1",
                  "焦点环偏离写死规格 outline:2px + outline-offset:2px")
     for m in re.finditer(r"<button[^>]*>\s*([\U0001F300-\U0001FAFF☀-➿])", text):
         fail(path, line_of(text, m.start()), "MQ-TABOO-2", "emoji 当功能图标，改线性 SVG")
+    primaries = re.findall(r'class(?:Name)?=["\'][^"\']*\bprimary\b', text)
+    if len(primaries) > 1:
+        warn(path, 1, "MQ-BTN-1",
+             f"同文件 {len(primaries)} 个 primary 主按钮，一屏只许一个（长页按区块人工判断）")
     for m in re.finditer(r"<img\b(?![^>]*\b(?:width|height)\s*=)[^>]*>", text):
         warn(path, line_of(text, m.start()), "MQ-LAY-4", "img 无 width/height，布局偏移风险")
     for m in re.finditer(r"<input\b[^>]*placeholder\s*=[^>]*>", text):

@@ -1,4 +1,4 @@
-/* 墨青通用组件层 v1.3。变量只来自 tokens.css；本文件不含任何样本页专属类，
+/* 墨青通用组件层 v1.4。变量只来自 tokens.css；本文件不含任何样本页专属类，
    每个选择器只定义一次（媒体查询内除外）。标记结构见 references/markup.md。
    按项目类名适配时改名不改数值；数值改动先改 tokens 或 rules。 */
 
@@ -277,6 +277,109 @@ body.density-compact .card{padding:var(--sp-4)}
 .page-size{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-13);color:var(--text-2)}
 .page-size .select{height:var(--control-sm);font-size:var(--fs-13)}
 
+/* ---------- 菜单 menu（MQ-MENU-1：下拉菜单/操作菜单唯一规格） ---------- */
+.menu-wrap{position:relative;display:inline-flex}
+.menu{position:absolute;right:0;top:calc(100% + var(--sp-2));z-index:90;min-width:192px;max-width:280px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-lg);padding:var(--sp-1);display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu.align-left{right:auto;left:0}
+.menu-item{display:flex;align-items:center;gap:var(--sp-2);width:100%;height:var(--control-sm);
+  padding:0 var(--sp-3);border:0;border-radius:var(--sp-2);background:transparent;
+  color:var(--text-1);font-size:var(--fs-14);text-align:left;cursor:pointer;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.menu-item:hover,.menu-item:focus-visible{background:var(--surface-2)}
+.menu-item.danger{color:var(--critical-text)}
+.menu-item.danger:hover{background:var(--badge-critical-bg)}
+.menu-item:disabled{opacity:.45;cursor:not-allowed}
+.menu-item .menu-key{margin-left:auto;font-size:var(--fs-12);color:var(--text-3);
+  font-variant-numeric:tabular-nums}
+.menu-sep{border:0;border-top:1px solid var(--border);margin:var(--sp-1) 0}
+.menu-label{font-size:var(--fs-12);color:var(--text-3);font-weight:600;
+  padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+
+/* ---------- Tabs（MQ-TAB-1：下划线+主色；与 chips 墨色选中分工，不许混用） ---------- */
+.tabs{display:flex;gap:var(--sp-2);border-bottom:1px solid var(--border);
+  overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:var(--control-md);padding:0 var(--sp-4);border:0;background:transparent;
+  color:var(--text-2);font-size:var(--fs-14);font-weight:500;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:var(--sp-2)}
+.tab:hover{color:var(--text-1)}
+.tab[aria-selected="true"]{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+.tab .nav-count{background:var(--surface-2);border-color:var(--border);color:var(--text-2)}
+
+/* ---------- 表单控件族（MQ-FORM-1：复选/单选/开关/滑杆/日期/上传） ---------- */
+.check-row{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--control-sm);
+  font-size:var(--fs-14);cursor:pointer}
+.check-row input[type="checkbox"],.check-row input[type="radio"],
+table.data input[type="checkbox"]{width:16px;height:16px;flex:none;margin:0;
+  accent-color:var(--primary);cursor:pointer}
+.check-row input:disabled{cursor:not-allowed}
+.check-row:has(input:disabled){opacity:.45;cursor:not-allowed}
+.check-group{display:flex;flex-direction:column;gap:var(--sp-1);border:0;margin:0;padding:0}
+.check-group legend{font-size:var(--fs-12);color:var(--text-2);font-weight:500;
+  margin-bottom:var(--sp-2);padding:0}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);
+  min-height:var(--control-md);font-size:var(--fs-14)}
+.switch{width:44px;height:24px;flex:none;border:0;border-radius:var(--radius-pill);
+  background:var(--surface-3);position:relative;cursor:pointer;padding:0;
+  transition:background-color .15s ease-out}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--white);box-shadow:var(--shadow);
+  transition:transform .15s ease-out}
+.switch[aria-checked="true"]{background:var(--primary)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.switch:disabled{opacity:.45;cursor:not-allowed}
+.slider{width:100%;height:var(--control-sm);margin:0;accent-color:var(--primary);cursor:pointer}
+input[type="date"].input,input[type="time"].input{font-variant-numeric:tabular-nums}
+.upload{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--sp-2);min-height:96px;padding:var(--sp-4);border:1px dashed var(--border);
+  border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text-2);
+  font-size:var(--fs-13);cursor:pointer;text-align:center;
+  transition:border-color .15s ease-out,color .15s ease-out}
+.upload:hover{border-color:var(--primary);color:var(--primary)}
+.upload:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.upload input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.upload.dragover{border-color:var(--primary);background:var(--primary-tint);color:var(--primary)}
+
+/* ---------- 表格选择列 / 排序 / 批量条（MQ-SEL-1） ---------- */
+table.data th.col-select,table.data td.col-select{width:48px;min-width:48px;max-width:48px;
+  text-align:center;vertical-align:middle}
+table.data tr[aria-selected="true"] td{background:var(--primary-tint)}
+.sort-btn{display:inline-flex;align-items:center;gap:var(--sp-1);border:0;background:transparent;
+  color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0;white-space:nowrap}
+.sort-btn .sort-arrow{font-size:var(--fs-12);color:var(--text-3)}
+th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{color:var(--primary)}
+.batch-bar{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;
+  background:var(--ink);color:var(--white);border-radius:var(--radius-sm);
+  padding:var(--sp-2) var(--sp-3);margin:var(--sp-4) 0 var(--sp-3);
+  font-size:var(--fs-13);font-weight:500;font-variant-numeric:tabular-nums}
+.batch-bar[hidden]{display:none}
+.batch-bar .btn{background:transparent;border-color:var(--side-border);color:var(--white)}
+.batch-bar .btn:hover{background:var(--side-surface)}
+.batch-bar .batch-clear{margin-left:auto}
+
+/* ---------- 头像与进度条（MQ-AVA-1） ---------- */
+.avatar{width:32px;height:32px;flex:none;border-radius:50%;background:var(--primary-tint);
+  color:var(--primary);display:inline-flex;align-items:center;justify-content:center;
+  font-size:var(--fs-13);font-weight:600;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.sm{width:24px;height:24px;font-size:var(--fs-12);vertical-align:-6px}
+.avatar.lg{width:48px;height:48px;font-size:var(--fs-16)}
+.avatar-stack{display:inline-flex;align-items:center}
+.avatar-stack .avatar{border:2px solid var(--surface);margin-left:-8px}
+.avatar-stack .avatar:first-child{margin-left:0}
+.avatar.more{background:var(--surface-2);color:var(--text-2)}
+.progress{height:8px;min-width:96px;background:var(--track-1);
+  border-radius:var(--radius-pill);overflow:hidden}
+.progress-fill{display:block;height:100%;background:var(--primary);
+  border-radius:var(--radius-pill);transition:width .2s ease-out}
+.progress.warn .progress-fill{background:var(--warning)}
+.progress.bad .progress-fill{background:var(--critical)}
+.progress.good .progress-fill{background:var(--good)}
+
 /* ---------- 响应式（断点数值见 rules.md，布局真变化不缩放） ---------- */
 @media (max-width:1180px){
   .col-4,.col-6,.col-8{grid-column:span 12}
@@ -311,6 +414,12 @@ body.density-compact .card{padding:var(--sp-4)}
   .filter-chip{min-height:var(--touch-min)}
   .icon-btn{width:var(--touch-min);height:var(--touch-min)}
   .input,.select{height:var(--control-lg);font-size:var(--fs-16)}
+  .switch{width:52px;height:32px}
+  .switch::after{top:4px;left:4px;width:24px;height:24px}
+  .switch[aria-checked="true"]::after{transform:translateX(20px)}
+  .check-row{min-height:var(--touch-min)}
+  .menu-item{height:var(--touch-min)}
+  .tab{height:var(--touch-min)}
   .toolbar .field{flex:1 1 100%}
   .toolbar .field.grow{max-width:none}
   .drawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88dvh;border-left:0;
@@ -334,7 +443,7 @@ body.density-compact .card{padding:var(--sp-4)}
     scroll-behavior:auto !important}
 }
 @media print{
-  .sidebar,.topbar-actions,.overlay,.drawer,.modal,.toast,.toolbar,.filter-chips,
+  .sidebar,.topbar-actions,.overlay,.drawer,.modal,.toast,.toolbar,.filter-chips,.menu,.batch-bar,.tabs,
   .pager,.notes-toggle,.advanced-filters{display:none !important}
   .main{margin-left:0}
   .card{box-shadow:none;break-inside:avoid}

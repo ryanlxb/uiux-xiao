@@ -32,10 +32,26 @@
       <div class="topbar-actions">
         <span class="meta-chip">更新于 12:00</span>
         <button class="btn" id="themeBtn">切换深色</button>
-        <button class="btn">导出</button>
+        <div class="avatar-stack" aria-label="在线成员：小明、小红等 12 人">
+          <span class="avatar" title="小明">明</span><span class="avatar" title="小红">红</span><span class="avatar more">+10</span>
+        </div>
+        <div class="menu-wrap">
+          <button class="btn" id="userMenuBtn" aria-haspopup="menu" aria-expanded="false">小明 ▾</button>
+          <div class="menu" id="userMenu" role="menu" hidden>
+            <button class="menu-item" role="menuitem">个人设置</button>
+            <hr class="menu-sep">
+            <button class="menu-item danger" role="menuitem">退出登录</button>
+          </div>
+        </div>
         <button class="btn primary">新建任务</button>
       </div>
     </header>
+
+    <div class="tabs" role="tablist" aria-label="任务视图">
+      <button class="tab" role="tab" aria-selected="true">全部任务<span class="nav-count">128</span></button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1">我负责的</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1">已归档</button>
+    </div>
 
     <div class="kpis">
       <div class="card kpi"><div class="kpi-label">任务总量</div><div class="kpi-value">4,124</div><div class="kpi-sub">较昨日 +32</div></div>
@@ -85,7 +101,7 @@
               <td><span class="mono">TASK-2026-0001</span><div class="cell-sub">示例任务的次要说明，最多两行截断</div></td>
               <td><span class="cell-main">季度报告整理</span></td>
               <td><span class="badge info"><span class="dot"></span>进行中</span></td>
-              <td>小明</td><td class="num">72%</td><td>12-24 11:32</td>
+              <td><span class="avatar sm">明</span> 小明</td><td><div class="progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span class="progress-fill" style="width:72%"></span></div><span class="cell-sub">72%</span></td><td>12-24 11:32</td>
               <td><button class="btn small">查看</button></td>
             </tr>
             <tr class="row-click" tabindex="0">
@@ -145,6 +161,21 @@ document.getElementById("themeBtn").addEventListener("click", function(){
 var ps=document.getElementById("pageSize");
 ps.value=localStorage.getItem("mq-page-size")||"20";
 ps.addEventListener("change", function(){ localStorage.setItem("mq-page-size", ps.value); });
+</script>
+<script>
+(function(){var b=document.getElementById("userMenuBtn"),m=document.getElementById("userMenu");
+if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute("aria-expanded","false");}
+b.addEventListener("click",function(){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));
+  if(o){var f=m.querySelector(".menu-item");if(f)f.focus();}});
+document.addEventListener("click",function(e){if(!e.target.closest(".menu-wrap"))close();});
+document.addEventListener("keydown",function(e){
+  if(m.hidden)return;
+  if(e.key==="Escape"){close();b.focus();}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();
+    var items=[].slice.call(m.querySelectorAll(".menu-item")),i=items.indexOf(document.activeElement);
+    var n=e.key==="ArrowDown"?(i+1)%items.length:(i-1+items.length)%items.length;items[n].focus();}
+});})();
 </script>
 </body>
 </html>
