@@ -1,4 +1,4 @@
-/* 墨青通用组件层 v1.4。变量只来自 tokens.css；本文件不含任何样本页专属类，
+/* 墨青通用组件层 v1.5。变量只来自 tokens.css；本文件不含任何样本页专属类，
    每个选择器只定义一次（媒体查询内除外）。标记结构见 references/markup.md。
    按项目类名适配时改名不改数值；数值改动先改 tokens 或 rules。 */
 
@@ -127,7 +127,7 @@ button,input,select,textarea{font-family:inherit}
 .field{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .field-label{font-size:var(--fs-12);color:var(--text-2);font-weight:500}
 .field-hint{font-size:var(--fs-12);color:var(--text-3)}
-.field-error{font-size:var(--fs-12);color:var(--critical-text)}
+.field-error{display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-12);color:var(--critical-text)}
 .input,.select,.textarea{height:var(--control-md);padding:0 var(--sp-3);border:1px solid var(--border);
   border-radius:var(--radius-sm);background:var(--surface);color:var(--text-1);font-size:var(--fs-14);
   transition:border-color .15s ease-out,box-shadow .15s ease-out}
@@ -380,6 +380,85 @@ th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{col
 .progress.bad .progress-fill{background:var(--critical)}
 .progress.good .progress-fill{background:var(--good)}
 
+/* ---------- Tooltip / Popover（MQ-TIP-1） ---------- */
+.tip-wrap{position:relative;display:inline-flex}
+.tooltip{position:absolute;left:50%;bottom:calc(100% + var(--sp-2));transform:translateX(-50%);
+  z-index:95;width:max-content;max-width:240px;background:var(--tip-bg);color:var(--tip-fg);
+  font-size:var(--fs-12);line-height:1.55;padding:var(--sp-2) var(--sp-3);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .12s ease-out,visibility 0s linear .12s}
+.tip-wrap:hover .tooltip,.tip-wrap:focus-within .tooltip{opacity:1;visibility:visible;
+  transition:opacity .12s ease-out}
+.tooltip.below{bottom:auto;top:calc(100% + var(--sp-2))}
+.popover{position:absolute;left:0;top:calc(100% + var(--sp-2));z-index:90;
+  width:min(320px,calc(100vw - 32px));background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);padding:var(--sp-4)}
+.popover[hidden]{display:none}
+.popover h3{font-size:var(--fs-14);font-weight:600;margin:0 0 var(--sp-2)}
+.popover p{font-size:var(--fs-13);color:var(--text-2);line-height:1.6;margin:0}
+
+/* ---------- 面包屑（MQ-CRUMB-1） ---------- */
+.breadcrumb{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+  font-size:var(--fs-13);color:var(--text-2);list-style:none;margin:0;padding:0}
+.breadcrumb li{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0}
+.breadcrumb li+li::before{content:"/";color:var(--text-3)}
+.breadcrumb a{color:var(--text-2);text-decoration:none;white-space:nowrap}
+.breadcrumb a:hover{color:var(--primary)}
+.breadcrumb [aria-current="page"]{color:var(--text-1);font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
+
+/* ---------- 步骤条（MQ-STEP-1） ---------- */
+.steps{display:flex;gap:var(--sp-4);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-13);color:var(--text-3)}
+.step-dot{width:24px;height:24px;flex:none;border-radius:50%;background:var(--surface-2);
+  color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;
+  font-size:var(--fs-12);font-weight:600;font-variant-numeric:tabular-nums}
+.steps li.done{color:var(--text-2)}
+.steps li.done .step-dot{background:var(--badge-good-bg);color:var(--good-text)}
+.steps li[aria-current="step"]{color:var(--text-1);font-weight:600}
+.steps li[aria-current="step"] .step-dot{background:var(--primary);color:var(--on-primary)}
+
+/* ---------- 时间线（MQ-TL-1） ---------- */
+.timeline{display:flex;flex-direction:column}
+.tl-item{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);
+  gap:var(--sp-3);padding:0 0 var(--sp-4) 0;font-size:var(--fs-13)}
+.tl-item::before{content:"";position:absolute;left:71px;top:14px;bottom:0;width:1px;
+  background:var(--border)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:last-child::before{display:none}
+.tl-time{color:var(--text-3);font-variant-numeric:tabular-nums;text-align:right;
+  white-space:nowrap;line-height:1.55}
+.tl-body{position:relative;color:var(--text-2);line-height:1.6;overflow-wrap:anywhere}
+.tl-body::before{content:"";position:absolute;left:-11px;top:6px;width:8px;height:8px;
+  border-radius:50%;background:var(--surface);border:2px solid var(--axis)}
+.tl-item.important .tl-body::before{border-color:var(--primary);background:var(--primary)}
+
+/* ---------- 可搜索下拉 combo（MQ-COMBO-1） ---------- */
+.combo{position:relative}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + var(--sp-1));z-index:90;
+  max-height:288px;overflow:auto;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-lg);padding:var(--sp-1);list-style:none;margin:0}
+.combo-list[hidden]{display:none}
+.combo-option{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--control-sm);
+  padding:var(--sp-1) var(--sp-3);border-radius:var(--sp-2);font-size:var(--fs-14);
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-option:hover,.combo-option.active{background:var(--surface-2)}
+.combo-option[aria-selected="true"]{color:var(--primary);font-weight:600}
+.combo-option mark{background:transparent;color:var(--primary);font-weight:600}
+.combo-empty{padding:var(--sp-3);font-size:var(--fs-13);color:var(--text-2);text-align:center}
+
+/* ---------- 表单验证汇总（MQ-VALID-1） ---------- */
+.form-summary{border:1px solid color-mix(in srgb,var(--critical) 40%,transparent);
+  background:color-mix(in srgb,var(--critical) 7%,var(--surface));
+  border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);
+  font-size:var(--fs-13);line-height:1.6}
+.form-summary[hidden]{display:none}
+.form-summary strong{color:var(--critical-text)}
+.form-summary ul{margin:var(--sp-2) 0 0;padding-left:var(--sp-4)}
+.form-summary a{color:var(--critical-text)}
+
 /* ---------- 响应式（断点数值见 rules.md，布局真变化不缩放） ---------- */
 @media (max-width:1180px){
   .col-4,.col-6,.col-8{grid-column:span 12}
@@ -420,6 +499,7 @@ th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{col
   .check-row{min-height:var(--touch-min)}
   .menu-item{height:var(--touch-min)}
   .tab{height:var(--touch-min)}
+  .combo-option{min-height:var(--touch-min)}
   .toolbar .field{flex:1 1 100%}
   .toolbar .field.grow{max-width:none}
   .drawer{top:auto;left:0;right:0;bottom:0;width:100vw;height:88dvh;border-left:0;
@@ -443,7 +523,7 @@ th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{col
     scroll-behavior:auto !important}
 }
 @media print{
-  .sidebar,.topbar-actions,.overlay,.drawer,.modal,.toast,.toolbar,.filter-chips,.menu,.batch-bar,.tabs,
+  .sidebar,.topbar-actions,.overlay,.drawer,.modal,.toast,.toolbar,.filter-chips,.menu,.batch-bar,.tabs,.tooltip,.popover,.combo-list,
   .pager,.notes-toggle,.advanced-filters{display:none !important}
   .main{margin-left:0}
   .card{box-shadow:none;break-inside:avoid}

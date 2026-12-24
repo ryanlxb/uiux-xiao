@@ -219,3 +219,79 @@
   <span class="progress-fill" style="width:72%"></span></div>
 <span class="cell-sub">72%</span>
 ```
+
+## Tooltip / Popover（MQ-TIP-1）
+
+```html
+<span class="tip-wrap">
+  <button class="icon-btn" aria-label="口径说明" aria-describedby="tip1"><!-- svg ? --></button>
+  <span class="tooltip" role="tooltip" id="tip1">匹配数为当前筛选口径</span>
+</span>
+<div class="menu-wrap">
+  <button class="btn" aria-haspopup="dialog" aria-expanded="false">详情</button>
+  <div class="popover" role="dialog" hidden><h3>标题</h3><p>多行说明或小表单。</p></div>
+</div>
+```
+
+tooltip 悬停与键盘聚焦都出现；popover 点击开关、Esc 关闭、焦点归还。
+
+## 面包屑（MQ-CRUMB-1）
+
+```html
+<nav aria-label="面包屑"><ol class="breadcrumb">
+  <li><a href="#">项目</a></li>
+  <li><a href="#">季度报告整理</a></li>
+  <li aria-current="page">口径核对详情</li>
+</ol></nav>
+```
+
+## 步骤条与时间线（MQ-STEP-1 / MQ-TL-1）
+
+```html
+<ol class="steps">
+  <li class="done"><span class="step-dot">✓</span>基本信息</li>
+  <li aria-current="step"><span class="step-dot">2</span>成员与权限</li>
+  <li><span class="step-dot">3</span>确认创建</li>
+</ol>
+<div class="timeline">
+  <div class="tl-item important"><time class="tl-time" datetime="2026-12-24T12:04">12:04</time>
+    <div class="tl-body">小明 修改了预警阈值</div></div>
+  <div class="tl-item"><time class="tl-time" datetime="2026-12-23">昨天</time>
+    <div class="tl-body">小红 完成了数据口径核对</div></div>
+</div>
+```
+
+## 可搜索下拉（MQ-COMBO-1）
+
+```html
+<div class="field"><label class="field-label" for="owner">负责人</label>
+  <div class="combo">
+    <input class="input" id="owner" role="combobox" aria-expanded="false"
+      aria-controls="ownerList" aria-autocomplete="list" autocomplete="off">
+    <ul class="combo-list" id="ownerList" role="listbox" hidden>
+      <li class="combo-option active" role="option" aria-selected="true">小<mark>明</mark></li>
+      <li class="combo-option" role="option" aria-selected="false">小红</li>
+      <!-- 无结果：<li class="combo-empty">没有匹配的成员</li> -->
+    </ul>
+  </div>
+</div>
+```
+
+输入即过滤并高亮匹配段；↑↓ 移动 `.active`、Enter 选中、Esc 关闭；选中后同步 `aria-expanded=false`。
+
+## 表单验证（MQ-VALID-1）
+
+```html
+<div class="form-summary" role="alert" tabindex="-1" hidden>
+  <strong>有 2 处需要修改：</strong>
+  <ul><li><a href="#name">名称不能为空</a></li>
+      <li><a href="#due">截止日期不能早于今天</a></li></ul>
+</div>
+<div class="field">
+  <label class="field-label" for="name">名称 *</label>
+  <input class="input" id="name" aria-invalid="true" aria-describedby="name-err">
+  <span class="field-error" id="name-err" role="alert">名称不能为空，请填写后重试</span>
+</div>
+```
+
+失焦校验单字段、提交校验全部并聚焦汇总框；修正后即时清错误；提交中按钮 loading + disabled 防重复。
