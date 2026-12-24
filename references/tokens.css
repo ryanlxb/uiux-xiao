@@ -1,72 +1,99 @@
-/* 墨青设计变量：唯一颜色/字号/间距来源，组件内禁止裸色值 (MQ-COL-1) */
+/* 墨青设计变量 v1.3：颜色/字号/间距/控件高的唯一来源。
+   组件内禁止裸色值与阶梯外数值 (MQ-COL-1 / MQ-TYP-1 / MQ-SPC-1)。
+   主题切换：默认跟随系统；手动浅色加 data-theme="light"，手动深色加 data-theme="dark"。 */
 :root{
   color-scheme:light;
-  /* 中性与表面（暖灰） */
   --page:#f6f4ef; --surface:#fffefa; --surface-2:#f0ede5; --surface-3:#e6e1d4;
-  --text-1:#1c1f22; --text-2:#565e66; --text-3:#6b737c;
-  --border:rgba(28,31,34,.11); --grid:#e6e1d4; --axis:#8a929a;
-  /* 主色：青 */
+  /* 文字三级，对比度对 --page/--surface/--surface-2 实算达标（MQ-COL-2）：
+     text-1 ≥10，text-2 ≥7，text-3 ≥4.5 */
+  --text-1:#1c1f22; --text-2:#424b54; --text-3:#59626b;
+  --border:rgba(28,31,34,.11); --grid:#e6e1d4; --axis:#767f88;
   --primary:#0b6e66; --primary-hover:#095a54; --on-primary:#ffffff;
   --primary-tint:rgba(11,110,102,.09);
-  --accent:#b7791f; --chip-active-bg:#1c2124; --chip-active-fg:#f2efe7;
+  --accent:#b7791f; --accent-text:#8a5f14;
+  --chip-active-bg:#1c2124; --chip-active-fg:#f2efe7;
   /* 侧栏：墨（双模式恒定深色，是本风格的签名） */
   --side-bg:#14181b; --side-surface:#1d2328; --side-text:#ece9e1; --side-muted:#9aa3ab;
   --side-border:rgba(255,255,255,.08); --side-active:#22312f; --side-accent:#3ec6b8;
-  /* 图表序列（色盲友好排序） */
+  /* 图表序列（固定顺序，语义色不做系列色） */
   --series-1:#128091; --series-2:#d97706; --series-3:#2f9e6e; --series-4:#c2410c;
   --series-5:#6d5bb0; --series-6:#2563a8; --series-7:#c23a72; --series-8:#d43a3a;
   --track-1:rgba(11,110,102,.16);
-  /* 语义色 */
+  /* 语义色：-text 版用于小字号文字（对比度 ≥4.5），原色用于图标/边框/大字 */
   --good:#15803d; --warning:#b45309; --serious:#c2410c; --critical:#cf2e2e;
-  --good-text:#166534; --ink:#14181b;
-  --badge-critical-bg:#fbe9e9; --badge-serious-bg:#fbeee4; --badge-good-bg:#e5f3e9; --badge-warning-bg:#faf0dd; --badge-info-bg:#e2f0ee;
-  --hero-ink:#052521; --good-ink:#04150c; --warning-ink:#1c1503; --dark-text-1:#ece9e1; --print-ink:#333333; --print-border:#cccccc; --white:#ffffff; --hero-grad-2:#1a2a2a; --hero-grad-3:#1d3330; --hero-num:#5fd8c9; --mask:#000000; --hero-label:#a9b8b4; --hero-foot:#93a39e; --hero-text:#e6e3da;
-  /* 代码与提示 */
+  --good-text:#166534; --warning-text:#9a4a08; --serious-text:#a8380a; --critical-text:#b42323;
+  --badge-critical-bg:#fbe9e9; --badge-serious-bg:#fbeee4; --badge-good-bg:#e5f3e9;
+  --badge-warning-bg:#faf0dd; --badge-info-bg:#e2f0ee;
   --code-bg:#141a1d; --code-text:#e3ece9; --code-border:rgba(255,255,255,.10);
   --tip-bg:#1c2124; --tip-fg:#f2efe7;
-  /* 阴影三级 */
+  --overlay:rgba(20,24,27,.48); --ink:#14181b; --white:#ffffff; --mask:#000000;
+  --hero-ink:#052521; --hero-grad-2:#1a2a2a; --hero-grad-3:#1d3330;
+  --hero-num:#5fd8c9; --hero-label:#a9b8b4; --hero-foot:#93a39e; --hero-text:#e6e3da;
+  --print-ink:#333333; --print-border:#cccccc;
   --shadow:0 1px 2px rgba(28,31,34,.05),0 6px 20px rgba(28,31,34,.05);
   --shadow-hover:0 2px 4px rgba(28,31,34,.06),0 12px 32px rgba(28,31,34,.09);
   --shadow-lg:0 20px 56px rgba(20,24,27,.24);
-  /* 圆角阶梯 */
-  --radius:16px; --radius-sm:10px; --radius-lg:20px;
-  /* 字体 */
+  --scroll-shadow:rgba(28,31,34,.22);
+  --radius-sm:10px; --radius:16px; --radius-lg:20px; --radius-pill:999px;
   --font:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  /* 字号阶梯（MQ-TYP-1）：只许取这些值，正文 --fs-14，移动正文 --fs-15 */
+  --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-15:15px; --fs-16:16px;
+  --fs-18:18px; --fs-20:20px; --fs-24:24px; --fs-28:28px; --fs-32:32px;
+  --lh-body:1.6; --lh-tight:1.4;
+  /* 间距阶梯（MQ-SPC-1）：只许 4 的倍数，组内 < 组间 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px;
+  /* 控件高（MQ-BTN-1）：全产品只许这三档 + 移动触控下限 */
+  --control-sm:32px; --control-md:40px; --control-lg:48px; --touch-min:44px;
+  --sidebar-w:240px; --content-max:1480px; --drawer-w:600px; --modal-max:560px;
 }
 
-:root:where(:not([data-theme="light"])){
+/* 深色：跟随系统（手动浅色时不生效） */
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
     color-scheme:dark;
     --page:#101314; --surface:#171b1e; --surface-2:#1e2428; --surface-3:#283037;
-    --text-1:#ece9e1; --text-2:#a9b2b9; --text-3:#939ea6;
-    --border:rgba(255,255,255,.10); --grid:#2a3238; --axis:#7d878f;
+    --text-1:#ece9e1; --text-2:#b6bfc6; --text-3:#9aa5ad;
+    --border:rgba(255,255,255,.10); --grid:#2a3238; --axis:#8b959e;
     --primary:#2bb3a3; --primary-hover:#3cc4b2; --on-primary:#052521;
     --primary-tint:rgba(43,179,163,.14);
-    --accent:#e0a83e; --chip-active-bg:#ece9e1; --chip-active-fg:#1c2124;
+    --accent:#e0a83e; --accent-text:#e8bc66;
+    --chip-active-bg:#ece9e1; --chip-active-fg:#1c2124;
     --side-bg:#0b0e10; --side-surface:#151a1d; --side-active:#1c2b29;
     --series-1:#2aa7ba; --series-2:#e8930c; --series-3:#3cb87e; --series-4:#e0652f;
     --series-5:#8f7fd1; --series-6:#4a8fd4; --series-7:#d95d8f; --series-8:#e85d5d;
     --track-1:rgba(43,179,163,.22);
     --good:#3cb87e; --warning:#e8a33d; --serious:#e87c4a; --critical:#e85d5d;
-    --good-text:#5cc98a;
+    --good-text:#5cc98a; --warning-text:#f0b45c; --serious-text:#eda07c; --critical-text:#f08a8a;
+    --badge-critical-bg:#3a1d1d; --badge-serious-bg:#3a2618; --badge-good-bg:#17301f;
+    --badge-warning-bg:#382c14; --badge-info-bg:#14302c;
     --code-bg:#0c0f10; --tip-bg:#ece9e1; --tip-fg:#1c2124;
+    --overlay:rgba(0,0,0,.6);
     --shadow:none; --shadow-hover:none; --shadow-lg:0 20px 56px rgba(0,0,0,.6);
+    --scroll-shadow:rgba(0,0,0,.5);
   }
+}
 
+/* 深色：手动指定（与上一块同值，改色时两处同步） */
 :root[data-theme="dark"]{
   color-scheme:dark;
   --page:#101314; --surface:#171b1e; --surface-2:#1e2428; --surface-3:#283037;
-  --text-1:#ece9e1; --text-2:#a9b2b9; --text-3:#939ea6;
-  --border:rgba(255,255,255,.10); --grid:#2a3238; --axis:#7d878f;
+  --text-1:#ece9e1; --text-2:#b6bfc6; --text-3:#9aa5ad;
+  --border:rgba(255,255,255,.10); --grid:#2a3238; --axis:#8b959e;
   --primary:#2bb3a3; --primary-hover:#3cc4b2; --on-primary:#052521;
   --primary-tint:rgba(43,179,163,.14);
-  --accent:#e0a83e; --chip-active-bg:#ece9e1; --chip-active-fg:#1c2124;
+  --accent:#e0a83e; --accent-text:#e8bc66;
+  --chip-active-bg:#ece9e1; --chip-active-fg:#1c2124;
   --side-bg:#0b0e10; --side-surface:#151a1d; --side-active:#1c2b29;
   --series-1:#2aa7ba; --series-2:#e8930c; --series-3:#3cb87e; --series-4:#e0652f;
   --series-5:#8f7fd1; --series-6:#4a8fd4; --series-7:#d95d8f; --series-8:#e85d5d;
   --track-1:rgba(43,179,163,.22);
   --good:#3cb87e; --warning:#e8a33d; --serious:#e87c4a; --critical:#e85d5d;
-  --good-text:#5cc98a;
+  --good-text:#5cc98a; --warning-text:#f0b45c; --serious-text:#eda07c; --critical-text:#f08a8a;
+  --badge-critical-bg:#3a1d1d; --badge-serious-bg:#3a2618; --badge-good-bg:#17301f;
+  --badge-warning-bg:#382c14; --badge-info-bg:#14302c;
   --code-bg:#0c0f10; --tip-bg:#ece9e1; --tip-fg:#1c2124;
+  --overlay:rgba(0,0,0,.6);
   --shadow:none; --shadow-hover:none; --shadow-lg:0 20px 56px rgba(0,0,0,.6);
+  --scroll-shadow:rgba(0,0,0,.5);
 }

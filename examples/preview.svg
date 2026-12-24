@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="960" height="540" fill="#f6f4ef"/>
+  <rect width="200" height="540" fill="#14181b"/>
+  <rect x="24" y="28" width="36" height="36" rx="10" fill="#0b6e66"/>
+  <text x="72" y="44" font-size="15" font-weight="600" fill="#ece9e1">墨青工作台</text>
+  <text x="72" y="62" font-size="12" fill="#9aa3ab">Moqing UIUX</text>
+  <rect x="16" y="96" width="168" height="44" rx="10" fill="#22312f"/>
+  <rect x="16" y="108" width="3" height="20" fill="#3ec6b8"/>
+  <text x="36" y="123" font-size="14" font-weight="600" fill="#ece9e1">总览</text>
+  <text x="36" y="163" font-size="14" fill="#9aa3ab">任务列表</text>
+  <text x="36" y="203" font-size="14" fill="#9aa3ab">报告</text>
+  <text x="36" y="243" font-size="14" fill="#9aa3ab">设置</text>
+  <rect x="16" y="452" width="168" height="64" rx="16" fill="#1d2328" stroke="rgba(255,255,255,.08)"/>
+  <text x="32" y="480" font-size="12" fill="#9aa3ab">克制 · 耐看</text>
+  <text x="32" y="500" font-size="12" fill="#9aa3ab">压得住场面</text>
+
+  <text x="240" y="64" font-size="20" font-weight="600" fill="#1c1f22">任务列表</text>
+  <text x="240" y="88" font-size="13" fill="#424b54">预算先行 · 列有地板 · 注释不占首屏</text>
+  <rect x="736" y="40" width="84" height="40" rx="10" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+  <text x="758" y="65" font-size="14" fill="#1c1f22">导出</text>
+  <rect x="832" y="40" width="104" height="40" rx="10" fill="#0b6e66"/>
+  <text x="850" y="65" font-size="14" font-weight="600" fill="#ffffff">新建任务</text>
+
+  <g>
+    <rect x="240" y="112" width="164" height="96" rx="16" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+    <rect x="240" y="112" width="164" height="3" fill="#0b6e66"/>
+    <text x="256" y="142" font-size="13" fill="#424b54">任务总量</text>
+    <text x="256" y="178" font-size="28" font-weight="600" fill="#1c1f22">4,124</text>
+    <rect x="420" y="112" width="164" height="96" rx="16" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+    <rect x="420" y="112" width="164" height="3" fill="#0b6e66"/>
+    <text x="436" y="142" font-size="13" fill="#424b54">进行中</text>
+    <text x="436" y="178" font-size="28" font-weight="600" fill="#1c1f22">128</text>
+    <rect x="600" y="112" width="164" height="96" rx="16" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+    <rect x="600" y="112" width="164" height="3" fill="#0b6e66"/>
+    <text x="616" y="142" font-size="13" fill="#424b54">待确认</text>
+    <text x="616" y="178" font-size="28" font-weight="600" fill="#1c1f22">17</text>
+    <rect x="780" y="112" width="156" height="96" rx="16" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+    <rect x="780" y="112" width="156" height="3" fill="#0b6e66"/>
+    <text x="796" y="142" font-size="13" fill="#424b54">异常</text>
+    <text x="796" y="178" font-size="28" font-weight="600" fill="#b42323">3</text>
+  </g>
+
+  <rect x="240" y="232" width="696" height="272" rx="16" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+  <rect x="264" y="256" width="3" height="20" fill="#0b6e66"/>
+  <text x="276" y="272" font-size="16" font-weight="600" fill="#1c1f22">全部任务</text>
+  <rect x="264" y="292" width="320" height="40" rx="10" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+  <text x="280" y="317" font-size="14" fill="#59626b">搜索名称 / 编号</text>
+  <rect x="600" y="292" width="140" height="40" rx="10" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+  <text x="616" y="317" font-size="14" fill="#1c1f22">全部状态</text>
+  <rect x="756" y="292" width="104" height="40" rx="10" fill="#fffefa" stroke="rgba(28,31,34,.11)"/>
+  <text x="772" y="317" font-size="14" fill="#1c1f22">高级筛选</text>
+  <rect x="264" y="348" width="648" height="36" rx="10" fill="rgba(11,110,102,.09)"/>
+  <text x="280" y="371" font-size="13" font-weight="500" fill="#1c1f22">匹配 128 条 / 共 4,124 条</text>
+  <text x="736" y="371" font-size="12" font-weight="600" fill="#9a4a08">覆盖与口径说明（2）</text>
+
+  <text x="264" y="416" font-size="12" font-weight="600" fill="#424b54">编号</text>
+  <text x="420" y="416" font-size="12" font-weight="600" fill="#424b54">名称</text>
+  <text x="620" y="416" font-size="12" font-weight="600" fill="#424b54">状态</text>
+  <text x="800" y="416" font-size="12" font-weight="600" fill="#424b54">进度</text>
+  <line x1="264" y1="428" x2="912" y2="428" stroke="rgba(28,31,34,.11)"/>
+  <text x="264" y="456" font-size="13" fill="#424b54" font-family="ui-monospace,monospace">TASK-0001</text>
+  <text x="420" y="456" font-size="13" fill="#1c1f22">季度报告整理</text>
+  <rect x="620" y="438" width="72" height="24" rx="12" fill="#e2f0ee"/>
+  <circle cx="636" cy="450" r="4" fill="#0b6e66"/>
+  <text x="646" y="454" font-size="12" fill="#0b6e66">进行中</text>
+  <text x="800" y="456" font-size="13" fill="#1c1f22">72%</text>
+  <line x1="264" y1="472" x2="912" y2="472" stroke="rgba(28,31,34,.11)"/>
+  <text x="264" y="496" font-size="13" fill="#424b54">第 1/7 页 · 每页 20 条</text>
+  <text x="824" y="496" font-size="13" fill="#0b6e66">下一页</text>
+</svg>

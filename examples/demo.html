@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨青 UIUX · 示例页</title>
+<link rel="stylesheet" href="../references/tokens.css">
+<link rel="stylesheet" href="../references/components.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V8l8-4 8 4v12"/></svg></span>
+      <span><span class="brand-title">墨青工作台</span><br><span class="brand-sub">示例产品</span></span>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-btn active" aria-current="page">总览<span class="nav-count">12</span></button>
+      <button class="nav-btn">任务列表<span class="nav-count">128</span></button>
+      <button class="nav-btn">报告</button>
+      <button class="nav-btn">设置</button>
+    </nav>
+    <div class="side-foot">本地示例页 · 数据为演示口径，不代表真实系统</div>
+  </aside>
+
+  <main class="main"><div class="content">
+    <header class="topbar">
+      <div>
+        <h1>任务列表</h1>
+        <p class="topbar-sub">筛选、计数条注释、表格地板与分页的完整参照</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="meta-chip">更新于 12:00</span>
+        <button class="btn" id="themeBtn">切换深色</button>
+        <button class="btn">导出</button>
+        <button class="btn primary">新建任务</button>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="kpi-label">任务总量</div><div class="kpi-value">4,124</div><div class="kpi-sub">较昨日 +32</div></div>
+      <div class="card kpi"><div class="kpi-label">进行中</div><div class="kpi-value">128</div><div class="kpi-sub">占比 3.1%</div></div>
+      <div class="card kpi"><div class="kpi-label">待确认</div><div class="kpi-value">17</div><div class="kpi-sub">最久等待 2 天</div></div>
+      <div class="card kpi"><div class="kpi-label">异常</div><div class="kpi-value">3</div><div class="kpi-sub">需要处理</div></div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>全部任务</h2><p class="card-sub">同一筛选维度只有一个入口，次要筛选收进高级筛选</p></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="field grow">
+          <label class="field-label" for="q">搜索</label>
+          <input class="input" id="q" type="search" placeholder="名称 / 编号">
+        </div>
+        <div class="field">
+          <label class="field-label" for="st">状态</label>
+          <select class="select" id="st"><option>全部</option><option>进行中</option><option>已完成</option><option>异常</option></select>
+        </div>
+        <button class="btn" id="advBtn" aria-expanded="false" aria-controls="adv">高级筛选</button>
+        <button class="btn ghost">重置</button>
+      </div>
+      <div class="advanced-filters" id="adv" hidden>
+        <div class="field"><label class="field-label" for="owner">负责人</label>
+          <select class="select" id="owner"><option>全部</option><option>我</option></select></div>
+        <div class="field"><label class="field-label" for="range">时间范围</label>
+          <select class="select" id="range"><option>近 7 天</option><option>近 30 天</option></select></div>
+      </div>
+
+      <div class="count-line">
+        <span>匹配 128 条 / 共 4,124 条</span>
+        <button class="notes-toggle" id="notesBtn" aria-expanded="false" aria-controls="notes">覆盖与口径说明（2）</button>
+      </div>
+      <div class="notes-panel" id="notes" hidden>
+        <div class="callout"><p><strong>口径：</strong>总量含已归档任务，匹配数只算当前筛选结果。</p></div>
+        <p class="note-para">数据来源：示例系统演示数据，更新时间见顶栏。真实页面在此标注来源系统、覆盖范围与时间（MQ-DATA-1）。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data data-fixed">
+          <thead><tr><th>编号</th><th>名称</th><th>状态</th><th>负责人</th><th class="num">进度</th><th>更新时间</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr class="row-click" tabindex="0">
+              <td><span class="mono">TASK-2026-0001</span><div class="cell-sub">示例任务的次要说明，最多两行截断</div></td>
+              <td><span class="cell-main">季度报告整理</span></td>
+              <td><span class="badge info"><span class="dot"></span>进行中</span></td>
+              <td>小明</td><td class="num">72%</td><td>12-24 11:32</td>
+              <td><button class="btn small">查看</button></td>
+            </tr>
+            <tr class="row-click" tabindex="0">
+              <td><span class="mono">TASK-2026-0002</span><div class="cell-sub">已完成并归档</div></td>
+              <td><span class="cell-main">数据口径核对</span></td>
+              <td><span class="badge good"><span class="dot"></span>已完成</span></td>
+              <td>小红</td><td class="num">100%</td><td>12-23 18:04</td>
+              <td><button class="btn small">查看</button></td>
+            </tr>
+            <tr class="row-click" tabindex="0">
+              <td><span class="mono">TASK-2026-0003</span><div class="cell-sub">等待外部确认超过两天</div></td>
+              <td><span class="cell-main">供应商对接</span></td>
+              <td><span class="badge warn"><span class="dot"></span>待确认</span></td>
+              <td>小刚</td><td class="num">35%</td><td>12-22 09:15</td>
+              <td><button class="btn small">查看</button></td>
+            </tr>
+            <tr class="row-click" tabindex="0">
+              <td><span class="mono">TASK-2026-0004</span><div class="cell-sub">同步失败，需要处理</div></td>
+              <td><span class="cell-main">夜间同步作业</span></td>
+              <td><span class="badge bad"><span class="dot"></span>异常</span></td>
+              <td>系统</td><td class="num">0%</td><td>12-24 03:00</td>
+              <td><button class="btn small">处理</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <span>第 1/7 页 · 共 128 条</span>
+        <label class="page-size">每页
+          <select class="select" id="pageSize" aria-label="每页行数">
+            <option>10</option><option selected>20</option><option>50</option><option>100</option>
+          </select> 条</label>
+        <div class="pager-actions">
+          <button class="btn small" disabled>上一页</button>
+          <button class="btn small">下一页</button>
+        </div>
+      </div>
+    </section>
+  </div></main>
+</div>
+<script>
+function toggle(btnId, panelId){
+  var btn=document.getElementById(btnId), panel=document.getElementById(panelId);
+  btn.addEventListener("click", function(){
+    var open=panel.hidden;
+    panel.hidden=!open;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+}
+toggle("advBtn","adv");
+toggle("notesBtn","notes");
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var root=document.documentElement;
+  root.dataset.theme = root.dataset.theme==="dark" ? "light" : "dark";
+});
+var ps=document.getElementById("pageSize");
+ps.value=localStorage.getItem("mq-page-size")||"20";
+ps.addEventListener("change", function(){ localStorage.setItem("mq-page-size", ps.value); });
+</script>
+</body>
+</html>
