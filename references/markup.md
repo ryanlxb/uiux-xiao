@@ -385,3 +385,54 @@ document.querySelectorAll(".combo").forEach(function(combo){
 });
 </script>
 ```
+
+## 抽屉详情（MQ-DRAWER-1）
+
+```html
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="drawer-head"><div>
+    <h2 id="dTitle">敏感文件线索</h2>
+    <p class="card-sub">规则名 · 指纹</p></div>
+    <button class="btn ghost" id="dClose" aria-label="关闭详情">…SVG…</button></div>
+  <div class="drawer-actions">
+    <button class="btn primary">复制指纹</button>
+    <button class="btn">查看任务</button>
+    <button class="btn">在新页面打开</button></div>
+  <div class="drawer-body">
+    <section><div class="policy-note">常驻策略/口径说明（中性底，不是警告）</div></section>
+    <section><div class="kv-grid">
+      <div class="kv span-2"><span class="k">规则</span><span class="v mono">sensitive_filename_candidate</span></div>
+      <div class="kv"><span class="k">严重级别</span><span class="v">信息/线索</span></div>
+      <div class="kv"><span class="k">置信度</span><span class="v">待复核候选</span></div>
+    </div></section>
+  </div>
+  <div class="drawer-foot"><button class="btn">导出</button><button class="btn primary">标记已复核</button></div>
+</aside>
+```
+
+行点击参照实现（整行可点、选中标记、切换不关、Esc/遮罩关闭、焦点归还、URL 同步）：
+
+```html
+<script>
+var drawer=document.querySelector(".drawer"),overlay=document.querySelector(".overlay"),lastRow=null;
+function openDrawer(row){lastRow=row;
+  document.querySelectorAll("tr.row-clickable").forEach(function(r){
+    r.classList.toggle("selected",r===row);});
+  history.replaceState(null,"","?detail="+encodeURIComponent(row.dataset.id));
+  if(drawer.hidden){drawer.hidden=false;overlay.hidden=false;
+    requestAnimationFrame(function(){drawer.classList.add("open");overlay.classList.add("show");});
+    drawer.querySelector("#dClose").focus();}}
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("show");
+  document.querySelectorAll("tr.selected").forEach(function(r){r.classList.remove("selected");});
+  history.replaceState(null,"",location.pathname);
+  setTimeout(function(){drawer.hidden=true;overlay.hidden=true;
+    if(lastRow)lastRow.focus();},260);}
+document.querySelector("tbody").addEventListener("click",function(e){
+  if(e.target.closest("a,button,input,select,label"))return;
+  var tr=e.target.closest("tr.row-clickable");if(tr)openDrawer(tr);});
+overlay.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!drawer.hidden)closeDrawer();});
+</script>
+```

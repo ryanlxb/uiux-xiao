@@ -1,4 +1,4 @@
-/* 墨青通用组件层 v1.6。变量只来自 tokens.css；本文件不含任何样本页专属类，
+/* 墨青通用组件层 v1.7。变量只来自 tokens.css；本文件不含任何样本页专属类，
    每个选择器只定义一次（媒体查询内除外）。标记结构见 references/markup.md。
    按项目类名适配时改名不改数值；数值改动先改 tokens 或 rules。 */
 
@@ -234,26 +234,51 @@ body.density-compact .card{padding:var(--sp-4)}
 .bar-fill{height:16px;background:var(--series-1);border-radius:0 var(--sp-1) var(--sp-1) 0;min-width:2px}
 .bar-value{font-size:var(--fs-13);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 
-/* ---------- 抽屉 / 弹窗 / 提示 ---------- */
-.overlay{position:fixed;inset:0;background:var(--overlay);z-index:60}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(var(--drawer-w),100vw);z-index:70;
-  background:var(--surface);border-left:1px solid var(--border);
-  border-radius:var(--radius-lg) 0 0 var(--radius-lg);box-shadow:var(--shadow-lg);
-  transform:translateX(103%);visibility:hidden;display:flex;flex-direction:column;
+/* ---------- 抽屉详情 / 弹窗 / 提示（MQ-DRAWER-1，真实项目样本定版） ---------- */
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:60;
+  opacity:0;transition:opacity .26s ease}
+.overlay.show{opacity:1}
+/* 悬浮抽屉：四边留白 12、全圆角，不贴死右边缘——优雅感来自悬浮层次 */
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;
+  width:min(var(--drawer-w),calc(100vw - 24px));z-index:70;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;
+  transform:translateX(calc(100% + 24px));visibility:hidden;display:flex;flex-direction:column;
   transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
 .drawer.open{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.22,1,.36,1)}
 .drawer-head{display:flex;justify-content:space-between;gap:var(--sp-3);align-items:flex-start;
   padding:var(--sp-4) var(--sp-6);border-bottom:1px solid var(--border)}
 .drawer-head h2{font-size:var(--fs-18);font-weight:600;margin:var(--sp-1) 0 0;line-height:var(--lh-tight);
   overflow-wrap:anywhere}
-.drawer-body{overflow:auto;padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-6)}
+.drawer-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-3) var(--sp-6) 0}
+.drawer-body{overflow:auto;padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-6);flex:1}
+/* 内容分段浮现：依次上浮淡入，间隔 50ms，不整坨砸出 */
+.drawer-body>section{opacity:0;transform:translateY(8px)}
+.drawer.open .drawer-body>section{animation:drawer-rise .38s cubic-bezier(.22,1,.36,1) forwards}
+.drawer.open .drawer-body>section:nth-child(2){animation-delay:.05s}
+.drawer.open .drawer-body>section:nth-child(3){animation-delay:.1s}
+.drawer.open .drawer-body>section:nth-child(4){animation-delay:.15s}
+@keyframes drawer-rise{to{opacity:1;transform:none}}
+.drawer-foot{display:flex;justify-content:flex-end;gap:var(--sp-3);
+  padding:var(--sp-4) var(--sp-6);border-top:1px solid var(--border)}
+/* 常驻策略/口径提示：中性浅底，琥珀只给真警告 */
+.policy-note{display:flex;gap:var(--sp-2);align-items:flex-start;
+  background:var(--primary-tint);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);
+  font-size:var(--fs-13);line-height:1.65;color:var(--text-1)}
+/* 行点击打开抽屉：hover 微染、选中行青线标记 */
+tr.row-clickable{cursor:pointer;transition:background .15s ease,box-shadow .15s ease}
+tr.row-clickable:hover{background:var(--primary-tint)}
+tr.row-clickable.selected{background:var(--primary-tint);box-shadow:inset 3px 0 0 var(--primary)}
 .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;
   width:min(var(--modal-max),calc(100vw - 32px));background:var(--surface);
   border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
   padding:var(--sp-6)}
 .kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4);
   font-size:var(--fs-13)}
-.kv{display:flex;flex-direction:column;gap:var(--sp-1)}
+.kv{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.kv.span-2{grid-column:span 2}
+.kv .v.mono{font-family:var(--mono);font-size:var(--fs-12);word-break:break-all}
 .kv .k{color:var(--text-2);font-size:var(--fs-12)}
 .kv .v{overflow-wrap:anywhere;line-height:1.55}
 .toast{position:fixed;left:50%;bottom:var(--sp-6);z-index:120;transform:translate(-50%,12px);
