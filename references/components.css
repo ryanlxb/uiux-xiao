@@ -1,4 +1,4 @@
-/* 墨青通用组件层 v1.7。变量只来自 tokens.css；本文件不含任何样本页专属类，
+/* 墨青通用组件层 v1.8。变量只来自 tokens.css；本文件不含任何样本页专属类，
    每个选择器只定义一次（媒体查询内除外）。标记结构见 references/markup.md。
    按项目类名适配时改名不改数值；数值改动先改 tokens 或 rules。 */
 
@@ -580,3 +580,21 @@ th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{col
   .notes-panel[hidden]{display:flex}
   .callout.note-collapsed p{white-space:normal}
 }
+
+/* ---------- 阅读 / 图片 / 交易（v1.8：MQ-READ-1 / MQ-IMG-1 / MQ-CART-1） ---------- */
+.prose{max-width:40em;font-size:var(--fs-15);line-height:1.8;color:var(--text-1)}
+.prose p{margin:0 0 .9em}.prose h2,.prose h3{line-height:1.35;margin:1.4em 0 .6em}
+.prose img{max-width:100%;height:auto;border-radius:var(--radius)}
+.hero-media{position:relative;overflow:hidden;border-radius:var(--radius-lg)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-media .scrim{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--mask) 55%,transparent),color-mix(in srgb,var(--mask) 8%,transparent) 65%)}
+.hero-media .hero-copy{position:absolute;inset:auto auto var(--sp-6) var(--sp-6);max-width:min(34em,86%);color:var(--white)}
+@media(max-width:640px){.hero-media img{object-position:70% center}.hero-media .scrim{background:linear-gradient(0deg,color-mix(in srgb,var(--mask) 60%,transparent),color-mix(in srgb,var(--mask) 5%,transparent) 70%)}}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.qty button{width:var(--control-md);height:var(--control-md);display:grid;place-items:center;background:var(--surface);color:var(--text-1)}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.qty output{min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
+dialog.modal{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);color:var(--text-1);padding:var(--sp-6);width:min(440px,92vw)}
+dialog.modal::backdrop{background:var(--overlay)}
+.alert{padding:var(--sp-3) var(--sp-4);border-radius:var(--radius);font-size:var(--fs-13);border-left:3px solid var(--state,var(--primary));background:color-mix(in srgb,var(--state,var(--primary)) 8%,var(--surface))}
+.modal-actions{display:flex;gap:var(--sp-2);justify-content:flex-end;margin-top:var(--sp-6)}

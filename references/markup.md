@@ -436,3 +436,44 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!drawer.hidden)closeDrawer();});
 </script>
 ```
+
+## 原生 dialog 确认弹窗（v1.8，优先于自写 modal）
+
+确认类弹窗用原生 `<dialog>`：Esc、遮罩、焦点圈定浏览器免费给，不自写 JS 模拟。
+
+```html
+<dialog class="modal" id="confirmDlg" aria-labelledby="confirmTitle">
+  <h3 id="confirmTitle">删除这条记录？</h3>
+  <p>删除后不可恢复。</p>
+  <div class="modal-actions">
+    <button class="btn" data-close>取消</button>
+    <button class="btn danger" id="confirmYes">删除</button>
+  </div>
+</dialog>
+<script>
+var dlg=document.getElementById("confirmDlg"),trigger=null;
+function openConfirm(btn){trigger=btn;dlg.showModal();}
+dlg.addEventListener("close",function(){if(trigger)trigger.focus();});
+dlg.querySelector("[data-close]").addEventListener("click",function(){dlg.close();});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});/* 点遮罩关闭 */
+</script>
+```
+
+取消无副作用；危险按钮与取消分开、文案写结果（「删除」不是「确定」）。
+
+## 数量步进器（MQ-CART-1）
+
+```html
+<div class="qty" role="group" aria-label="数量">
+  <button aria-label="减少数量" disabled>−</button>
+  <output aria-live="polite">1</output>
+  <button aria-label="增加数量">+</button>
+</div>
+<!-- 单价 ¥129 · 数量 1 · 合计 ¥129 三数同屏，改数量即时重算 -->
+```
+
+## 长文（MQ-READ-1）
+
+```html
+<article class="prose"><h2>标题</h2><p>正文……</p></article>
+```
