@@ -43,7 +43,7 @@ button,input,select,textarea{font-family:inherit}
   text-align:left;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
 .nav-btn:hover{background:var(--side-surface);color:var(--side-text)}
 .nav-btn.active{background:var(--side-active);color:var(--side-text);font-weight:600}
-.nav-btn.active::before{content:"";position:absolute;left:calc(-1 * var(--sp-4));top:var(--sp-2);
+.nav-btn.active::before{content:"";position:absolute;left:calc(-1 * var(--sp-3));top:var(--sp-2);
   bottom:var(--sp-2);width:3px;border-radius:0 3px 3px 0;background:var(--side-accent)}
 .nav-btn .icon{width:18px;height:18px}
 .nav-btn.active .icon{color:var(--side-accent)}
@@ -289,7 +289,7 @@ tr.row-clickable.selected{background:var(--primary-tint);box-shadow:inset 3px 0 
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 状态：空 / 加载 / 分页 ---------- */
-.empty{padding:var(--sp-12) var(--sp-4);text-align:center;color:var(--text-2);
+.empty{padding:var(--sp-8) var(--sp-4);max-height:240px;text-align:center;color:var(--text-2);
   font-size:var(--fs-14);line-height:1.7}
 .empty-actions{margin-top:var(--sp-4);display:flex;justify-content:center;gap:var(--sp-2);flex-wrap:wrap}
 .skeleton{border-radius:var(--radius-sm);background:var(--surface-2);min-height:var(--fs-14)}

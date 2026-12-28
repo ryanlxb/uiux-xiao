@@ -477,3 +477,20 @@ dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});/* 点
 ```html
 <article class="prose"><h2>标题</h2><p>正文……</p></article>
 ```
+
+## 侧栏导航（MQ-NAV-1）
+
+```html
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">…SVG…</span>
+    <div><div class="brand-title">M365 Bridge</div><div class="brand-sub">本机纯文本代理</div></div></div>
+  <nav class="nav" aria-label="主导航">
+    <button class="nav-btn"><svg class="icon">…</svg>服务状态</button>
+    <button class="nav-btn active" aria-current="page"><svg class="icon">…</svg>调用方 Token</button>
+    <button class="nav-btn"><svg class="icon">…</svg>模型<span class="nav-count">7</span></button>
+  </nav>
+  <div class="side-foot">版本 / 运行状态 / 用户</div>
+</aside>
+```
+
+图标必带；选中项 `aria-current="page"`；计数徽标无数据不渲染。
