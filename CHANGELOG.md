@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.9.1 (2026-12-29)
+自查发现自家 demo 违反 MQ-NAV-1（四导航项纯文字），守卫标人工审计没拦住：
+- examples/demo.html 四导航项补 18px 线性图标（四宫格/列表/柱状/齿轮）
+- 守卫新增 check_nav：nav-btn/nav-item 无图标 FAIL、选中缺 aria-current WARN、JSX 动态跳过
+- rules 条款表 MQ-NAV-1 验收改为守卫+人工；README 旧真截图已过时，等重截再换
+
 ## v1.9 (2026-12-28)
 真实页面（M365 Bridge Token 页）事故收敛：已有规矩被违反之外，查出 7 处缺失并补齐：
 - MQ-NAV-1 侧栏导航规格：项高 44、图标必带、选中指示条不贴边裁切、计数徽标、底部收口禁空半屏（components 指示条内收 4px）

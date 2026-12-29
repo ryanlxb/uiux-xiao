@@ -247,6 +247,23 @@ def check_duplicate_selectors(path, text):
             warn(path, 1, "MQ-CSS-1", f"选择器 {sel!r} 顶层重复定义 {count} 次（补丁叠层）")
 
 
+def check_nav(path, text):
+    """MQ-NAV-1 可自动验部分：侧栏导航项图标必带、选中项 aria-current。
+    只查 class 含 nav-btn/nav-item 的 button/a；JSX 动态渲染（{...}）跳过不误报。"""
+    for m in re.finditer(r"<(button|a)\b[^>]*class(?:Name)?=[\"'][^\"']*\bnav-(?:btn|item)\b[^\"']*[\"'][^>]*>(.*?)</\1>",
+                         text, flags=re.S | re.I):
+        tag, inner = m.group(0), m.group(2)
+        if "{" in inner:  # 动态内容，图标可能由变量注入，人工审计
+            continue
+        label = re.sub(r"<[^>]+>", "", inner).strip()[:20] or "(无文字)"
+        if "<svg" not in inner and "<img" not in inner:
+            fail(path, line_of(text, m.start()), "MQ-NAV-1",
+                 f"侧栏导航「{label}」无图标（纯文字导航不合格，图标 18 必带）")
+        if re.search(r"\bactive\b", tag.split(">",1)[0]) and "aria-current" not in tag.split(">",1)[0]:
+            warn(path, line_of(text, m.start()), "MQ-NAV-1",
+                 f"侧栏导航「{label}」选中态缺 aria-current=\"page\"")
+
+
 def main(argv):
     strict = "--strict" in argv
     paths = [a for a in argv if not a.startswith("--")]
@@ -276,6 +293,7 @@ def main(argv):
         check_breakpoints(path, text)
         check_contrast_tokens(path, text)
         check_duplicate_selectors(path, text)
+        check_nav(path, text)
     for line in fails + warns:
         print(line)
     print(f"\n守卫结果：检查 {len(files)} 个文件，FAIL {len(fails)}，WARN {len(warns)}")
